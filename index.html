@@ -4,23 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="Vorschau des einbindbaren DEVUnion-Attributionsbanners.">
+  <meta name="description" content="Die offizielle Live-Demo des DEVUnion Website-Banners.">
+  <meta property="og:title" content="DEVUnion Banner — Live Demo">
+  <meta property="og:description" content="Das originale DEVUnion-Banner in seiner späteren Einbindungsform.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <title>DEVUnion Banner — Preview</title>
+  <title>DEVUnion Banner — Live Demo</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f5f7fb;color:#172b4d;font:15px/1.7 Inter,system-ui,sans-serif}
-    header{height:76px;border-bottom:1px solid #dfe5ef;background:#fff}.bar,main{width:min(940px,calc(100% - 44px));margin:auto}.bar{height:100%;display:flex;align-items:center;justify-content:space-between;font-weight:750;letter-spacing:-.3px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:34px;height:34px;border-radius:9px}.tag{color:#7b899e;font-size:12px;font-weight:500}
-    main{padding:92px 0 150px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;color:#5d7db5}h1{max-width:720px;margin:20px 0;font-size:clamp(42px,7vw,68px);line-height:1.08;letter-spacing:-.06em}p{max-width:630px;color:#6b7890}.panel{margin-top:42px;padding:25px;border:1px solid #dfe5ef;border-radius:8px;background:#fff}.panel strong{font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#f3f6fb;border:1px solid #e8edf5;border-radius:5px;color:#40516d;font:12px/1.7 ui-monospace,monospace}footer{border-top:1px solid #dfe5ef;padding:22px;text-align:center;color:#8a96a8;font-size:11px}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f5f7fb;color:#172b4d;font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{height:76px;border-bottom:1px solid #dfe5ef;background:#fff}
+    .bar,main,.footer-inner{width:min(940px,calc(100% - 44px));margin:auto}
+    .bar{height:100%;display:flex;align-items:center;justify-content:space-between;font-weight:750;letter-spacing:-.3px}
+    .brand{display:flex;align-items:center;gap:10px;color:#172b4d;text-decoration:none}
+    .brand img{width:34px;height:34px;border-radius:9px}
+    .tag{color:#7b899e;font-size:12px;font-weight:500}
+    main{padding:82px 0 110px}
+    .eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;color:#5d7db5;margin:0 0 18px}
+    h1{max-width:760px;margin:0;font-size:clamp(42px,7vw,68px);line-height:1.08;letter-spacing:-.06em;font-weight:700}
+    .hero-subtitle{max-width:650px;margin:17px 0 0;color:#6b7890;font-size:16px;line-height:1.8}
+    .banner-slot{min-height:48px;margin-top:8px}
+    .demo-content{border-top:1px solid #dfe5ef;padding-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+    .demo-content h2{font-size:19px;letter-spacing:-.03em;margin:0 0 10px}
+    .demo-content p{margin:0;color:#6b7890;font-size:14px;line-height:1.85}
+    .code-panel{margin-top:42px;padding:24px;border:1px solid #dfe5ef;border-radius:8px;background:#fff}
+    .code-panel strong{font-size:13px}
+    .code-panel p{max-width:650px;color:#6b7890;font-size:13px}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#f3f6fb;border:1px solid #e8edf5;border-radius:5px;color:#40516d;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0 0}
+    .license-note{margin-top:22px;padding:17px 19px;border-left:3px solid #7897ce;background:#edf2f9;color:#52627b;font-size:12px;line-height:1.75}
+    .license-note strong{color:#172b4d}
+    footer{border-top:1px solid #dfe5ef;background:#fff;padding:24px 0;color:#7b899e;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+    .footer-inner p{margin:0;max-width:700px}
+    .footer-inner a{color:#526f9e;text-decoration:none;white-space:nowrap}
+    @media(max-width:650px){main{padding-top:62px}.demo-content{grid-template-columns:1fr;gap:24px}.footer-inner{flex-direction:column;gap:10px}.banner-slot{margin-top:14px}}
   </style>
 </head>
 <body>
-  <header><div class="bar"><span class="brand"><img src="./assets/devunion-mark.svg" alt="">DEVUnion</span><span class="tag">Banner preview</span></div></header>
-  <main><div class="eyebrow">DEVUNION SERVICES</div><h1>A small mark.<br>A shared build.</h1><p>Das Banner ist ein dezenter Herkunftshinweis für Websites, die mit DEVUnion entwickelt wurden. Es funktioniert unabhängig vom verwendeten Framework und isoliert seine Styles im Shadow DOM.</p>
-    <section class="panel"><strong>Einbindung</strong><p>Ein Script-Tag genügt. Position, Beschriftung und Theme sind konfigurierbar.</p><pre>&lt;script src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
+  <header>
+    <div class="bar">
+      <a class="brand" href="https://github.com/DEVUnion-by-Adam" aria-label="DEVUnion auf GitHub">
+        <img src="./assets/devunion-mark.svg" width="34" height="34" alt="">
+        <span>DEVUnion</span>
+      </a>
+      <span class="tag">Official banner demo</span>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="page-title">
+      <p class="eyebrow">DEVUNION SERVICES / WEBSITE ATTRIBUTION</p>
+      <h1 id="page-title">A small mark.<br>A shared build.</h1>
+      <p class="hero-subtitle">Das ist das originale DEVUnion-Banner, das auf Websites eingebunden wird, die mit DEVUnion entwickelt wurden. Kein Screenshot und keine nachgebaute Vorschau: Dieses Element wird direkt aus derselben Banner-Datei geladen.</p>
+      <div id="banner-slot" class="banner-slot" aria-label="Originales DEVUnion-Banner"></div>
+    </section>
+
+    <section class="demo-content" aria-label="Über das Banner">
+      <div>
+        <h2>Ein Banner. Überall gleich.</h2>
+        <p>Das Banner wird als kleines, eigenständiges Script eingebunden. Es verwendet Shadow DOM, damit das Design unabhängig von der Website bleibt und keine vorhandenen Styles verändert.</p>
+      </div>
+      <div>
+        <h2>Zurückhaltend by design.</h2>
+        <p>Die Kennzeichnung bleibt sichtbar, ohne den Inhalt der Website zu überlagern. Sie führt direkt zu DEVUnion und funktioniert auf Desktop und Mobilgeräten.</p>
+      </div>
+    </section>
+
+    <section class="code-panel" aria-labelledby="embed-title">
+      <strong id="embed-title">Einbindung auf einer Website</strong>
+      <p>Für die Demo steht das Banner direkt unter dem Titel. Auf Kundenwebsites kann es standardmäßig dezent unten rechts eingeblendet werden.</p>
+      <pre>&lt;script
+  src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
   data-label="Built with DEVUnion"
-  data-position="bottom-right"&gt;&lt;/script&gt;</pre></section>
+  data-position="bottom-right"
+&gt;&lt;/script&gt;</pre>
+      <div class="license-note">
+        <strong>Hinweis zur Kennzeichnung:</strong> Bei Einsätzen unter der DEVUnion Attribution License muss das sichtbare DEVUnion-Banner erhalten bleiben. Es darf nicht entfernt, versteckt oder unkenntlich gemacht werden, sofern DEVUnion keine schriftliche Ausnahme erteilt. Ein Verstoß kann die Lizenz- oder Vertragsbedingungen verletzen.
+      </div>
+    </section>
   </main>
-  <footer>DEVUnion · United by code. Built together.</footer>
-  <script src="./banner.js" data-label="Built with DEVUnion" data-position="bottom-right"></script>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© <span id="year"></span> DEVUnion. Die DEVUnion-Kennzeichnung ist Bestandteil der lizenzierten Nutzung. Entfernen oder Verbergen ohne schriftliche Genehmigung kann gegen die geltenden Lizenz- oder Vertragsbedingungen verstoßen.</p>
+      <a href="./LICENSE">Lizenzbedingungen</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+  <script
+    src="./banner.js"
+    data-label="Built with DEVUnion"
+    data-placement="inline"
+    data-container="#banner-slot"
+  ></script>
 </body>
 </html>
