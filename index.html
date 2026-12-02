@@ -3,37 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fc">
-  <title>DEVUnion Banner – Vorschau</title>
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Vorschau des einbindbaren DEVUnion-Attributionsbanners.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>DEVUnion Banner — Preview</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #f7f9fc; color: #172033; font: 16px/1.65 Inter, system-ui, sans-serif; }
-    header { border-bottom: 1px solid #e6ebf2; background: #fff; }
-    .bar, main { width: min(920px, calc(100% - 40px)); margin: auto; }
-    .bar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.3px; }
-    .mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #edf3ff; color: #315eb7; font-size: 12px; font-weight: 850; }
-    .tag { color: #68758a; font-size: 13px; }
-    main { padding: 82px 0 140px; }
-    .eyebrow { color: #456db5; font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { max-width: 700px; margin: 14px 0; font-size: clamp(36px, 7vw, 58px); line-height: 1.06; letter-spacing: -.055em; }
-    p { max-width: 650px; color: #667287; }
-    .sample { margin-top: 38px; padding: 24px; border: 1px solid #e2e8f0; border-radius: 14px; background: white; }
-    code { display: block; overflow-wrap: anywhere; padding: 16px; border-radius: 9px; background: #f3f6fa; color: #33425c; font: 13px/1.7 ui-monospace, monospace; }
-    footer { border-top: 1px solid #e6ebf2; padding: 22px 20px; color: #8993a3; text-align: center; font-size: 12px; }
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f5f7fb;color:#172b4d;font:15px/1.7 Inter,system-ui,sans-serif}
+    header{height:76px;border-bottom:1px solid #dfe5ef;background:#fff}.bar,main{width:min(940px,calc(100% - 44px));margin:auto}.bar{height:100%;display:flex;align-items:center;justify-content:space-between;font-weight:750;letter-spacing:-.3px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:34px;height:34px;border-radius:9px}.tag{color:#7b899e;font-size:12px;font-weight:500}
+    main{padding:92px 0 150px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;color:#5d7db5}h1{max-width:720px;margin:20px 0;font-size:clamp(42px,7vw,68px);line-height:1.08;letter-spacing:-.06em}p{max-width:630px;color:#6b7890}.panel{margin-top:42px;padding:25px;border:1px solid #dfe5ef;border-radius:8px;background:#fff}.panel strong{font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#f3f6fb;border:1px solid #e8edf5;border-radius:5px;color:#40516d;font:12px/1.7 ui-monospace,monospace}footer{border-top:1px solid #dfe5ef;padding:22px;text-align:center;color:#8a96a8;font-size:11px}
   </style>
 </head>
 <body>
-  <header><div class="bar"><div class="brand"><span class="mark">DU</span> DEVUnion</div><span class="tag">Banner preview</span></div></header>
-  <main>
-    <div class="eyebrow">DEVUnion Services</div>
-    <h1>Ein kleines Zeichen für gute Zusammenarbeit.</h1>
-    <p>Dieses Beispiel zeigt, wie der DEVUnion-Hinweis später auf Kunden-Websites erscheint. Das Banner läuft unabhängig vom Framework der Website und bringt keine zusätzlichen Bibliotheken mit.</p>
-    <section class="sample">
-      <strong>Einbindung</strong>
-      <p>Ein Script-Tag genügt. Position, Text und Darstellung können pro Website angepasst werden.</p>
-      <code>&lt;script src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js" data-label="Built with DEVUnion" data-position="bottom-right"&gt;&lt;/script&gt;</code>
-    </section>
+  <header><div class="bar"><span class="brand"><img src="./assets/devunion-mark.svg" alt="">DEVUnion</span><span class="tag">Banner preview</span></div></header>
+  <main><div class="eyebrow">DEVUNION SERVICES</div><h1>A small mark.<br>A shared build.</h1><p>Das Banner ist ein dezenter Herkunftshinweis für Websites, die mit DEVUnion entwickelt wurden. Es funktioniert unabhängig vom verwendeten Framework und isoliert seine Styles im Shadow DOM.</p>
+    <section class="panel"><strong>Einbindung</strong><p>Ein Script-Tag genügt. Position, Beschriftung und Theme sind konfigurierbar.</p><pre>&lt;script src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
+  data-label="Built with DEVUnion"
+  data-position="bottom-right"&gt;&lt;/script&gt;</pre></section>
   </main>
   <footer>DEVUnion · United by code. Built together.</footer>
   <script src="./banner.js" data-label="Built with DEVUnion" data-position="bottom-right"></script>
