@@ -51,7 +51,7 @@ To place the banner in the document flow, provide a container:
 | `data-container` | CSS selector for inline mount | None |
 | `data-site-id` | UUID for an approved site | Disabled |
 | `data-api` | Supabase project URL or banner-event endpoint | Disabled |
-| `data-key` | Public anon/publishable key | Disabled |
+| `data-key` | Public anon key (JWT) | Disabled |
 
 The visual banner works without analytics. Invalid or missing inline containers
 fall back to a normal document-flow placement instead of breaking the host page.
@@ -76,7 +76,7 @@ the event. Only aggregate impression events are recorded; the system does not
 store IP addresses, cookies, user IDs, referrers, or other visitor identifiers.
 
 **Never put a Supabase service-role key or any other secret in website HTML.**
-Use only the project's public anon/publishable key. The server-side secret stays
+Use only the project's public anon key (JWT). The server-side secret stays
 inside the Edge Function. If the analytics endpoint is unavailable or rejects
 an event, the visual banner remains visible and the host website continues to work.
 
