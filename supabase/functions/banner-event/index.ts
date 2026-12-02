@@ -62,7 +62,6 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Domain not approved" }, 403);
     }
 
-    // A conservative per-site ceiling prevents accidental or abusive event floods.
     const since = new Date(Date.now() - 60_000).toISOString();
     const { count, error: countError } = await admin
       .from("banner_events")
