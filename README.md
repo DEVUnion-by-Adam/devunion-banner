@@ -65,7 +65,7 @@ and `data-key` are supplied:
 <script
   src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
   data-site-id="YOUR_APPROVED_SITE_UUID"
-  data-api="https://YOUR_PROJECT.supabase.co"
+  data-api="https://fysvluopryeajeltermn.supabase.co"
   data-key="YOUR_PUBLIC_PUBLISHABLE_KEY"
 ></script>
 ```
