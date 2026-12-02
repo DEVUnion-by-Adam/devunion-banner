@@ -41,8 +41,17 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Invalid event" }, 400);
     }
 
-    const secretMap = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
-    const secretKey = secretMap.default;
+    const configuredSecretMap = Deno.env.get("SUPABASE_SECRET_KEYS");
+    let legacySecret: string | undefined;
+    if (configuredSecretMap) {
+      try {
+        const parsed = JSON.parse(configuredSecretMap);
+        if (parsed && typeof parsed.default === "string") legacySecret = parsed.default;
+      } catch {
+        return json({ error: "Server configuration error" }, 500);
+      }
+    }
+    const secretKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? legacySecret;
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     if (!supabaseUrl || !secretKey) return json({ error: "Server configuration error" }, 500);
 
