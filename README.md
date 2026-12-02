@@ -1,12 +1,14 @@
 # DEVUnion Banner
 
-A lightweight, framework-independent attribution banner for websites built with DEVUnion.
+The official, framework-independent DEVUnion attribution banner.
 
 **United by code. Built together.**
 
-## Live preview
+## Live demo
 
-Open `index.html` locally or publish this repository with GitHub Pages.
+The GitHub Pages site loads the actual `banner.js` file used by customer
+websites. The demo mounts it directly below the headline so visitors can
+inspect the real rendered banner, not a screenshot or a visual imitation.
 
 ## Embed
 
@@ -20,12 +22,18 @@ Add this script before the closing `</body>` tag:
 ></script>
 ```
 
-The banner:
-- Uses a closed Shadow DOM to isolate its styles.
-- Has no runtime dependencies.
-- Does not modify the host page's layout or CSS.
-- Supports keyboard focus and reduced-motion preferences.
-- Does not set cookies or read visitor identifiers.
+By default, the banner is fixed to the bottom-right corner. To place the same
+banner in the document flow, provide a container:
+
+```html
+<div id="devunion-attribution"></div>
+<script
+  src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
+  data-label="Built with DEVUnion"
+  data-placement="inline"
+  data-container="#devunion-attribution"
+></script>
+```
 
 ## Options
 
@@ -34,64 +42,37 @@ The banner:
 | `data-label` | Any short label | `Built with DEVUnion` |
 | `data-href` | HTTPS URL | DEVUnion GitHub |
 | `data-position` | `bottom-right`, `bottom-left` | `bottom-right` |
+| `data-placement` | `floating`, `inline` | `floating` |
+| `data-container` | CSS selector for inline mount | None |
 | `data-theme` | `light`, `dark` | `light` |
 | `data-site-id` | Approved site UUID | Disabled |
 | `data-api` | Supabase project URL | Disabled |
 | `data-key` | Supabase publishable key | Disabled |
 
+The visual banner is identical in floating and inline placement. Only its
+position in the host page changes.
+
+## Attribution and license
+
+This repository is distributed under the **DEVUnion Attribution License 1.0**.
+For public production deployments under this license, the visible attribution
+must remain present and unobscured. Removing or hiding it without written
+permission may breach the license or a separate customer agreement.
+
+This is a license condition, not a claim that every possible removal is
+automatically a criminal offence. See [LICENSE](./LICENSE).
+
 ## Optional aggregate analytics
 
-Analytics are disabled unless all three attributes `data-site-id`, `data-api`, and `data-key` are supplied.
+Analytics are disabled unless all three attributes `data-site-id`,
+`data-api`, and `data-key` are supplied.
 
-The backend records only banner impressions for a pre-approved domain. It does not store IP addresses, cookies, user IDs, referrers, or other visitor identifiers. The endpoint checks the browser's HTTPS Origin against the registered domain and applies a per-site request ceiling.
-
-### Database setup
-
-Apply the SQL migration in `supabase/migrations/` to the DEVUnion banner Supabase project. It creates:
-
-- `banner_sites`: approved domains and enable/disable state.
-- `banner_events`: aggregate impression events.
-
-Both tables have RLS enabled and deny direct access to `anon` and `authenticated`. The Edge Function uses a server-side secret key; never put a secret/service-role key in website HTML.
-
-### Register a website
-
-After applying the migration, run this in the Supabase SQL editor:
-
-```sql
-insert into public.banner_sites (domain)
-values ('example.com')
-returning id;
-```
-
-Use the returned UUID and your project's public publishable key:
-
-```html
-<script
-  src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
-  data-label="Built with DEVUnion"
-  data-position="bottom-right"
-  data-site-id="APPROVED-SITE-UUID"
-  data-api="https://YOUR-PROJECT-REF.supabase.co"
-  data-key="sb_publishable_YOUR_PUBLIC_KEY"
-></script>
-```
-
-A publishable key is designed for public clients. Never expose a secret key.
-
-## Local development
-
-No build step or package installation is required. Open `index.html` in a browser.
-
-## Repository structure
-
-- `banner.js` — embeddable widget
-- `index.html` — live preview
-- `assets/devunion-mark.svg` — project mark
-- `favicon.svg` — browser icon
-- `supabase/migrations/` — database schema
-- `supabase/functions/banner-event/` — server-side event validation
+The backend records only banner impressions for a pre-approved domain. It
+does not store IP addresses, cookies, user IDs, referrers, or other visitor
+identifiers. Never put a secret/service-role key in website HTML.
 
 ## Privacy
 
-The visual banner works without analytics. If analytics is enabled, site owners should disclose aggregate impression counting where required by applicable privacy rules.
+The visual banner works without analytics. If analytics is enabled, site
+owners should disclose aggregate impression counting where required by
+applicable privacy rules.
