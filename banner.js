@@ -102,7 +102,6 @@
         keepalive: true,
         headers: {
           apikey: config.key,
-          Authorization: "Bearer " + config.key,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({ site_id: config.siteId, event: "impression" })
