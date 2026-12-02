@@ -59,8 +59,8 @@ Use the returned UUID as `data-site-id`. Set `data-api` to the Supabase project 
   data-label="Built with DEVUnion"
   data-position="bottom-right"
   data-site-id="YOUR-APPROVED-SITE-UUID"
-  data-api="YOUR-SUPABASE-PROJECT-URL"
-  data-key="YOUR-SUPABASE-PUBLISHABLE-KEY"
+  data-api="https://pembtvbgmgpmyhhijvkg.supabase.co"
+  data-key="sb_publishable_R2xu3hXFwhV83pQ89kZYgQ_GE28emsR"
 ></script>
 ```
 
