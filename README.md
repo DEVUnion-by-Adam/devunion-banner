@@ -1,8 +1,12 @@
 # DEVUnion Banner
 
-A small, framework-independent attribution banner for customer websites.
+A lightweight, framework-independent attribution banner for websites built with DEVUnion.
 
 **United by code. Built together.**
+
+## Live preview
+
+Open `index.html` locally or publish this repository with GitHub Pages.
 
 ## Embed
 
@@ -16,7 +20,12 @@ Add this script before the closing `</body>` tag:
 ></script>
 ```
 
-The banner uses a Shadow DOM, has no runtime dependencies, and does not modify the host page's styles.
+The banner:
+- Uses a closed Shadow DOM to isolate its styles.
+- Has no runtime dependencies.
+- Does not modify the host page's layout or CSS.
+- Supports keyboard focus and reduced-motion preferences.
+- Does not set cookies or read visitor identifiers.
 
 ## Options
 
@@ -30,20 +39,24 @@ The banner uses a Shadow DOM, has no runtime dependencies, and does not modify t
 | `data-api` | Supabase project URL | Disabled |
 | `data-key` | Supabase publishable key | Disabled |
 
-## Supabase backend
+## Optional aggregate analytics
 
-The backend is the Supabase project **SchoolServer Security**.
+Analytics are disabled unless all three attributes `data-site-id`, `data-api`, and `data-key` are supplied.
 
-- `banner_sites` stores the customer-domain allowlist.
-- `banner_events` stores aggregate impressions only.
-- RLS is enabled and direct access for `anon` and `authenticated` is revoked.
-- The Edge Function uses a server-side secret key. No secret key is shipped to customer websites.
-- Event requests require an HTTPS Origin that exactly matches the approved domain.
-- The endpoint has a per-site event ceiling and stores no cookies, IP addresses, or user identifiers.
+The backend records only banner impressions for a pre-approved domain. It does not store IP addresses, cookies, user IDs, referrers, or other visitor identifiers. The endpoint checks the browser's HTTPS Origin against the registered domain and applies a per-site request ceiling.
 
-### Register a customer domain
+### Database setup
 
-After applying the migration, add a domain from the Supabase SQL editor:
+Apply the SQL migration in `supabase/migrations/` to the DEVUnion banner Supabase project. It creates:
+
+- `banner_sites`: approved domains and enable/disable state.
+- `banner_events`: aggregate impression events.
+
+Both tables have RLS enabled and deny direct access to `anon` and `authenticated`. The Edge Function uses a server-side secret key; never put a secret/service-role key in website HTML.
+
+### Register a website
+
+After applying the migration, run this in the Supabase SQL editor:
 
 ```sql
 insert into public.banner_sites (domain)
@@ -51,32 +64,34 @@ values ('example.com')
 returning id;
 ```
 
-Use the returned UUID as `data-site-id`. Set `data-api` to the Supabase project URL and `data-key` to its publishable key:
+Use the returned UUID and your project's public publishable key:
 
 ```html
 <script
   src="https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/banner.js"
   data-label="Built with DEVUnion"
   data-position="bottom-right"
-  data-site-id="YOUR-APPROVED-SITE-UUID"
-  data-api="https://pembtvbgmgpmyhhijvkg.supabase.co"
-  data-key="sb_publishable_R2xu3hXFwhV83pQ89kZYgQ_GE28emsR"
+  data-site-id="APPROVED-SITE-UUID"
+  data-api="https://YOUR-PROJECT-REF.supabase.co"
+  data-key="sb_publishable_YOUR_PUBLIC_KEY"
 ></script>
 ```
 
-The publishable key is intended for public clients. Never place a Supabase secret/service-role key in website HTML.
+A publishable key is designed for public clients. Never expose a secret key.
 
-## Local preview
+## Local development
 
-Open `index.html` in a browser. The preview does not require a build step.
+No build step or package installation is required. Open `index.html` in a browser.
 
-## Files
+## Repository structure
 
-- `banner.js` – embeddable widget
-- `index.html` – visual preview
-- `supabase/migrations/` – database schema and access controls
-- `supabase/functions/banner-event/` – server-side event validation
+- `banner.js` — embeddable widget
+- `index.html` — live preview
+- `assets/devunion-mark.svg` — project mark
+- `favicon.svg` — browser icon
+- `supabase/migrations/` — database schema
+- `supabase/functions/banner-event/` — server-side event validation
 
 ## Privacy
 
-The banner itself does not set cookies or read visitor data. If analytics is enabled for a registered site, it sends a single impression event. Site owners should disclose analytics where required by applicable privacy rules.
+The visual banner works without analytics. If analytics is enabled, site owners should disclose aggregate impression counting where required by applicable privacy rules.
