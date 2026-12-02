@@ -89,7 +89,10 @@
   wrap.append(link);
   shadow.append(style, wrap);
 
-  var mount = config.placement === "inline" ? document.querySelector(script.dataset.container || "") : null;
+  var mount = null;
+  if (config.placement === "inline" && script.dataset.container) {
+    try { mount = document.querySelector(script.dataset.container); } catch (_) { mount = null; }
+  }
   if (mount) {
     mount.appendChild(host);
   } else {
