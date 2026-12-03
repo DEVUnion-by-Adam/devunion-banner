@@ -23,17 +23,17 @@
   var style = document.createElement("style");
   style.textContent = [
     ":host{all:initial;display:block;width:100%;font-family:Inter,Arial,sans-serif}",
-    ".credit{display:flex;align-items:center;justify-content:space-between;gap:22px;width:100%;min-height:76px;padding:12px 20px;box-sizing:border-box;background:#fff;border:1px solid #e4e3dc;border-radius:4px;color:#28362e;text-decoration:none;transition:border-color .18s ease,transform .18s ease}",
+    ".credit{display:flex;align-items:center;justify-content:space-between;gap:22px;width:100%;min-height:104px;padding:12px 18px;box-sizing:border-box;background:#fff;border:1px solid #e4e3dc;border-radius:4px;color:#28362e;text-decoration:none;transition:border-color .18s ease,transform .18s ease}",
     ".credit:hover{border-color:#b9c3b4;transform:translateY(-1px)}",
     ".credit:focus-visible{outline:3px solid #8a9b83;outline-offset:3px}",
-    ".identity{display:flex;align-items:center;gap:15px;min-width:0}",
-    "img{display:block;width:112px;height:40px;object-fit:contain;object-position:left center;flex:0 0 auto}",
+    ".identity{display:flex;align-items:center;gap:16px;min-width:0}",
+    "img{display:block;width:230px;height:80px;object-fit:contain;object-position:left center;flex:0 0 auto}",
     ".copy{display:flex;flex-direction:column;gap:4px;min-width:0}",
     ".eyebrow{font-size:8px;line-height:1.2;font-weight:700;letter-spacing:.16em;color:#8a8b7d}",
     ".statement{font-size:13px;line-height:1.4;font-weight:600;color:#34443a}",
     ".statement strong{font-weight:750;color:#315fe8}",
     ".arrow{font-size:18px;color:#a7654e;flex:0 0 auto}",
-    "@media(max-width:520px){.credit{padding:10px 12px;gap:10px}.identity{gap:9px}img{width:82px;height:34px}.eyebrow{font-size:7px}.statement{font-size:11px}.arrow{font-size:15px}}",
+    "@media(max-width:520px){.credit{padding:10px 12px;gap:10px}.identity{gap:9px}img{width:142px;height:50px}.eyebrow{font-size:7px}.statement{font-size:11px}.arrow{font-size:15px}}",
     "@media(prefers-reduced-motion:reduce){.credit{transition:none}.credit:hover{transform:none}}"
   ].join("");
 
@@ -60,7 +60,7 @@
 
   var eyebrow = document.createElement("span");
   eyebrow.className = "eyebrow";
-  eyebrow.textContent = "WEBSITE DEVELOPMENT";
+  eyebrow.textContent = "ENTWICKELT VON DEVUNION";
 
   var statement = document.createElement("span");
   statement.className = "statement";
