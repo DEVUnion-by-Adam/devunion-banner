@@ -83,6 +83,18 @@
   function mountBanner() {
     if (document.querySelector("[data-devunion-banner-root]")) return;
     var mount = null;
+
+    // The MORGENKRUST demo has a deliberate placement directly below its hero ticker.
+    // Keep its original embed snippet unchanged; use the registered site ID to place
+    // the real banner at the intended location.
+    if (script && script.dataset.siteId === "328c45f2-72cd-42bb-a6fb-f1f42175a0a6") {
+      var ticker = document.querySelector(".ticker");
+      if (ticker && ticker.parentNode) {
+        ticker.insertAdjacentElement("afterend", host);
+        return;
+      }
+    }
+
     if (script && script.dataset.placement === "inline" && script.dataset.container) {
       try { mount = document.querySelector(script.dataset.container); } catch (_) {}
     }
