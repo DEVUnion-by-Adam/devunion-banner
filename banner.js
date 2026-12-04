@@ -31,7 +31,9 @@
     ".credit:before{content:'';position:absolute;z-index:2;inset:-40% auto -40% -45%;width:30%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:du-shine 6s ease-in-out 1.1s infinite}",
     ".credit:hover{transform:translateY(-4px) scale(1.006);box-shadow:0 20px 46px rgba(35,67,115,.19)}",
     ".credit:focus-visible{outline:3px solid #315fe8;outline-offset:4px}",
+    ".artwork-wrap{position:relative;display:block;width:100%;line-height:0}",
     ".artwork{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:contain}",
+    ".official-logo{position:absolute;left:6.833333%;top:21.111111%;width:17.333333%;height:57.777778%;object-fit:contain;display:block;border-radius:8%;}",
     ".fallback{display:flex;align-items:center;gap:18px;min-height:112px;padding:22px 28px;box-sizing:border-box;background:linear-gradient(120deg,#f8fbff,#e8f0ff);color:#142b50;line-height:1.35}",
     ".fallback img{width:58px;height:58px;object-fit:cover;border-radius:13px;background:#050505}",
     ".fallback strong{display:block;font-size:clamp(17px,2.4vw,27px);font-weight:800;letter-spacing:-.04em}",
@@ -52,7 +54,17 @@
   var artwork = document.createElement("img");
   artwork.className = "artwork";
   artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=9";
-  artwork.alt = "DEVUnion-Logo und der Hinweis: Diese Website wurde entwickelt von DEVUnion.";
+  artwork.alt = "Diese Website wurde entwickelt von DEVUnion.";
+  var artworkWrap = document.createElement("span");
+  artworkWrap.className = "artwork-wrap";
+  var logo = document.createElement("img");
+  logo.className = "official-logo";
+  logo.src = "https://avatars.githubusercontent.com/u/363984081?s=400&u=12bf92e984888ed9d99cde35ecffb8cf4231d6d4&v=4";
+  logo.alt = "Offizielles DEVUnion-Logo";
+  logo.width = 208;
+  logo.height = 208;
+  logo.loading = "eager";
+  logo.decoding = "async";
   artwork.width = 1200;
   artwork.height = 360;
   artwork.loading = "eager";
@@ -64,7 +76,8 @@
     link.replaceChildren(fallback);
   };
 
-  link.appendChild(artwork);
+  artworkWrap.append(artwork, logo);
+  link.appendChild(artworkWrap);
   shadow.append(style, link);
 
   function mountBanner() {
