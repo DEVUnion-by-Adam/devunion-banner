@@ -33,14 +33,14 @@
     ".credit:focus-visible{outline:3px solid #315fe8;outline-offset:4px}",
     ".artwork-wrap{position:relative;display:block;width:100%;line-height:0}",
     ".artwork{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:contain}",
-    ".official-logo{position:absolute;z-index:4;left:5.333333%;top:16.111111%;width:20.333333%;height:67.777778%;object-fit:contain;display:block;border:0;border-radius:24px;background:#fff;overflow:hidden;clip-path:inset(0 round 24px);}",
+    ".official-logo{position:absolute;z-index:5;isolation:isolate;left:5.333333%;top:16.111111%;width:20.333333%;height:67.777778%;object-fit:contain;display:block;border:0;border-radius:24px;background:#fff;overflow:hidden;clip-path:inset(0 round 24px);}",
     ".fallback{display:flex;align-items:center;gap:18px;min-height:112px;padding:22px 28px;box-sizing:border-box;background:linear-gradient(120deg,#f8fbff,#e8f0ff);color:#142b50;line-height:1.35}",
     ".fallback img{width:58px;height:58px;object-fit:contain;border-radius:12px;background:#fff}",
     ".fallback strong{display:block;font-size:clamp(17px,2.4vw,27px);font-weight:800;letter-spacing:-.04em}",
     ".fallback span{display:block;margin-top:5px;font-size:12px;color:#64748b}",
     "@keyframes du-enter{to{opacity:1;transform:translateY(0) scale(1)}}",
     "@keyframes du-shine{0%,55%{left:-45%}85%,100%{left:130%}}",
-    "@media(max-width:600px){.credit{border-radius:12px}.fallback{padding:16px;gap:12px}.fallback img{width:46px;height:46px}}",
+    "@media(max-width:600px){.credit{border-radius:12px}.official-logo{border-radius:16px;clip-path:inset(0 round 16px)}.fallback{padding:16px;gap:12px}.fallback img{width:46px;height:46px}}",
     "@media(prefers-reduced-motion:reduce){.credit{opacity:1;transform:none;animation:none;transition:none}.credit:before{display:none}.credit:hover{transform:none}}"
   ].join("");
 
@@ -53,17 +53,22 @@
 
   var artwork = document.createElement("img");
   artwork.className = "artwork";
-  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=13";
+  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=14";
   artwork.alt = "Diese Website wurde entwickelt von DEVUnion.";
   var artworkWrap = document.createElement("span");
   artworkWrap.className = "artwork-wrap";
+
+  var officialLogoUrl = "https://avatars.githubusercontent.com/u/363984081?v=4";
   var logo = document.createElement("img");
   logo.className = "official-logo";
-  logo.src = "https://avatars.githubusercontent.com/u/363984081?s=400&u=12bf92e984888ed9d99cde35ecffb8cf4231d6d4&v=4";
+  logo.src = officialLogoUrl;
   logo.onerror = function () {
-    if (this.dataset.fallbackTried) return;
+    if (this.dataset.fallbackTried) {
+      this.style.display = "none";
+      return;
+    }
     this.dataset.fallbackTried = "true";
-    this.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/IMG_3893.jpeg?v=1";
+    this.src = "https://github.com/DEVUnion-by-Adam.png?size=400";
   };
   logo.alt = "Offizielles DEVUnion-Logo";
   logo.width = 244;
@@ -77,7 +82,7 @@
   artwork.onerror = function () {
     var fallback = document.createElement("div");
     fallback.className = "fallback";
-    fallback.innerHTML = '<img src="https://avatars.githubusercontent.com/u/363984081?s=400&amp;u=12bf92e984888ed9d99cde35ecffb8cf4231d6d4&amp;v=4" alt="DEVUnion Logo"><div><strong>Diese Website wurde entwickelt von DEVUnion.</strong><span>United by code. Built together.</span></div>';
+    fallback.innerHTML = '<img src="https://avatars.githubusercontent.com/u/363984081?v=4" alt="DEVUnion Logo"><div><strong>Diese Website wurde entwickelt von DEVUnion.</strong><span>United by code. Built together.</span></div>';
     link.replaceChildren(fallback);
   };
 
@@ -89,10 +94,13 @@
     if (document.querySelector("[data-devunion-banner-root]")) return;
     var mount = null;
 
-    // The MORGENKRUST demo has a deliberate placement directly below its hero ticker.
-    // Keep its original embed snippet unchanged; use the registered site ID to place
-    // the real banner at the intended location.
-    if (script && script.dataset.siteId === "328c45f2-72cd-42bb-a6fb-f1f42175a0a6") {
+    // Prefer an explicitly configured container.
+    if (script && script.dataset.placement === "inline" && script.dataset.container) {
+      try { mount = document.querySelector(script.dataset.container); } catch (_) {}
+    }
+
+    // The bakery demo keeps its banner directly below the hero ticker.
+    if (!mount && script && script.dataset.siteId === "328c45f2-72cd-42bb-a6fb-f1f42175a0a6") {
       var ticker = document.querySelector(".ticker");
       if (ticker && ticker.parentNode) {
         ticker.insertAdjacentElement("afterend", host);
@@ -100,11 +108,23 @@
       }
     }
 
-    if (script && script.dataset.placement === "inline" && script.dataset.container) {
-      try { mount = document.querySelector(script.dataset.container); } catch (_) {}
+    if (mount) {
+      mount.appendChild(host);
+      return;
     }
-    mount = mount || document.body || document.documentElement;
-    if (mount) mount.appendChild(host);
+
+    // Never append the banner after the page: keep it in the content, above the footer.
+    var footer = document.querySelector("footer, [role='contentinfo']");
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(host, footer);
+      return;
+    }
+    var main = document.querySelector("main");
+    if (main) {
+      main.appendChild(host);
+      return;
+    }
+    (document.body || document.documentElement).appendChild(host);
   }
 
   if (document.body) mountBanner();
