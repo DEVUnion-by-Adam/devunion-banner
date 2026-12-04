@@ -23,11 +23,12 @@
   var style = document.createElement("style");
   style.textContent = [
     ":host{all:initial;display:block;width:100%;font-family:Inter,Arial,sans-serif}",
-    ".credit{display:block;width:100%;line-height:0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 10px 32px rgba(35,67,115,.10);transition:transform .2s ease,box-shadow .2s ease}",
+    ".credit{position:relative;display:block;width:100%;line-height:0;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 10px 32px rgba(35,67,115,.10);transition:transform .2s ease,box-shadow .2s ease}",
     ".credit:hover{transform:translateY(-2px);box-shadow:0 15px 38px rgba(35,67,115,.16)}",
     ".credit:focus-visible{outline:3px solid #315fe8;outline-offset:4px}",
-    "img{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:cover}",
-    "@media(max-width:600px){.credit{border-radius:12px}img{aspect-ratio:3/1}}",
+    ".artwork{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:cover}",
+    ".brand-mark{position:absolute;left:6.67%;top:16.1%;width:17.67%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:13%;}",
+    "@media(max-width:600px){.credit{border-radius:12px}.brand-mark{border-radius:10%}}",
     "@media(prefers-reduced-motion:reduce){.credit{transition:none}.credit:hover{transform:none}}"
   ].join("");
 
@@ -38,15 +39,25 @@
   link.rel = "noopener noreferrer";
   link.setAttribute("aria-label", "Diese Website wurde entwickelt von DEVUnion. DEVUnion auf GitHub öffnen.");
 
-  var banner = document.createElement("img");
-  banner.src = "https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/assets/devunion-banner.svg";
-  banner.alt = "Diese Website wurde entwickelt von DEVUnion. Offizielles DEVUnion-Logo.";
-  banner.width = 1200;
-  banner.height = 360;
-  banner.loading = "lazy";
-  banner.decoding = "async";
+  var artwork = document.createElement("img");
+  artwork.className = "artwork";
+  artwork.src = "https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/assets/devunion-banner.svg";
+  artwork.alt = "";
+  artwork.width = 1200;
+  artwork.height = 360;
+  artwork.loading = "lazy";
+  artwork.decoding = "async";
 
-  link.appendChild(banner);
+  var logo = document.createElement("img");
+  logo.className = "brand-mark";
+  logo.src = "https://avatars.githubusercontent.com/u/363984081?v=4";
+  logo.alt = "Offizielles DEVUnion-Logo";
+  logo.width = 212;
+  logo.height = 212;
+  logo.loading = "lazy";
+  logo.decoding = "async";
+
+  link.append(artwork, logo);
   shadow.append(style, link);
 
   var mount = null;
