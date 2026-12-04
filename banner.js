@@ -36,7 +36,7 @@
   link.setAttribute("aria-label", "Diese Website wurde entwickelt von DEVUnion. DEVUnion auf GitHub öffnen.");
 
   var artwork = document.createElement("img");
-  artwork.src = "https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/assets/devunion-banner.svg?v=3";
+  artwork.src = "https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/assets/devunion-banner.svg?v=" + Date.now();
   artwork.alt = "DEVUnion-Logo und der Hinweis: Diese Website wurde entwickelt von DEVUnion.";
   artwork.width = 1200;
   artwork.height = 360;
