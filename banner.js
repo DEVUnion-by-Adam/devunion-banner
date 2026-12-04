@@ -1,18 +1,28 @@
 (function () {
   "use strict";
-  /* Visible DEVUnion attribution for licensed deployments. */
+  /* DEVUnion customer-site banner loader. */
   var script = document.currentScript;
-  if (!script || document.querySelector("[data-devunion-banner-root]")) return;
+  if (!script) {
+    var scripts = document.getElementsByTagName("script");
+    for (var i = scripts.length - 1; i >= 0; i--) {
+      if ((scripts[i].src || "").indexOf("/devunion-banner/main/banner.js") !== -1) {
+        script = scripts[i];
+        break;
+      }
+    }
+  }
+  if (document.querySelector("[data-devunion-banner-root]")) return;
 
   var href = "https://github.com/DEVUnion-by-Adam";
   try {
-    var requestedHref = new URL(script.dataset.href || href);
+    var requestedHref = new URL((script && script.dataset.href) || href);
     if (requestedHref.protocol === "https:") href = requestedHref.href;
   } catch (_) {}
 
   var host = document.createElement("div");
-  host.dataset.devunionBannerRoot = "true";
-  var shadow = host.attachShadow({ mode: "closed" });
+  host.setAttribute("data-devunion-banner-root", "true");
+  host.style.cssText = "display:block;width:100%;margin:18px 0;";
+  var shadow = host.attachShadow({ mode: "open" });
 
   var style = document.createElement("style");
   style.textContent = [
@@ -21,10 +31,14 @@
     ".credit:before{content:'';position:absolute;z-index:2;inset:-40% auto -40% -45%;width:30%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:du-shine 6s ease-in-out 1.1s infinite}",
     ".credit:hover{transform:translateY(-4px) scale(1.006);box-shadow:0 20px 46px rgba(35,67,115,.19)}",
     ".credit:focus-visible{outline:3px solid #315fe8;outline-offset:4px}",
-    "img{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:contain}",
+    ".artwork{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:contain}",
+    ".fallback{display:flex;align-items:center;gap:18px;min-height:112px;padding:22px 28px;box-sizing:border-box;background:linear-gradient(120deg,#f8fbff,#e8f0ff);color:#142b50;line-height:1.35}",
+    ".fallback img{width:58px;height:58px;object-fit:cover;border-radius:13px;background:#050505}",
+    ".fallback strong{display:block;font-size:clamp(17px,2.4vw,27px);font-weight:800;letter-spacing:-.04em}",
+    ".fallback span{display:block;margin-top:5px;font-size:12px;color:#64748b}",
     "@keyframes du-enter{to{opacity:1;transform:translateY(0) scale(1)}}",
     "@keyframes du-shine{0%,55%{left:-45%}85%,100%{left:130%}}",
-    "@media(max-width:600px){.credit{border-radius:12px}}",
+    "@media(max-width:600px){.credit{border-radius:12px}.fallback{padding:16px;gap:12px}.fallback img{width:46px;height:46px}}",
     "@media(prefers-reduced-motion:reduce){.credit{opacity:1;transform:none;animation:none;transition:none}.credit:before{display:none}.credit:hover{transform:none}}"
   ].join("");
 
@@ -36,20 +50,33 @@
   link.setAttribute("aria-label", "Diese Website wurde entwickelt von DEVUnion. DEVUnion auf GitHub öffnen.");
 
   var artwork = document.createElement("img");
+  artwork.className = "artwork";
   artwork.src = "https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/assets/devunion-banner.svg?v=" + Date.now();
   artwork.alt = "DEVUnion-Logo und der Hinweis: Diese Website wurde entwickelt von DEVUnion.";
   artwork.width = 1200;
   artwork.height = 360;
   artwork.loading = "eager";
   artwork.decoding = "async";
+  artwork.onerror = function () {
+    var fallback = document.createElement("div");
+    fallback.className = "fallback";
+    fallback.innerHTML = '<img src="https://avatars.githubusercontent.com/u/363984081?v=4" alt="DEVUnion Logo"><div><strong>Diese Website wurde entwickelt von DEVUnion.</strong><span>United by code. Built together.</span></div>';
+    link.replaceChildren(fallback);
+  };
 
   link.appendChild(artwork);
   shadow.append(style, link);
 
-  var mount = null;
-  if (script.dataset.placement === "inline" && script.dataset.container) {
-    try { mount = document.querySelector(script.dataset.container); } catch (_) {}
+  function mountBanner() {
+    if (document.querySelector("[data-devunion-banner-root]")) return;
+    var mount = null;
+    if (script && script.dataset.placement === "inline" && script.dataset.container) {
+      try { mount = document.querySelector(script.dataset.container); } catch (_) {}
+    }
+    mount = mount || document.body || document.documentElement;
+    if (mount) mount.appendChild(host);
   }
-  if (mount) mount.appendChild(host);
-  else (document.body || document.documentElement).appendChild(host);
+
+  if (document.body) mountBanner();
+  else document.addEventListener("DOMContentLoaded", mountBanner, { once: true });
 })();
