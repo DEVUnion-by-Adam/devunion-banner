@@ -5,7 +5,7 @@
   if (!script) {
     var scripts = document.getElementsByTagName("script");
     for (var i = scripts.length - 1; i >= 0; i--) {
-      if ((scripts[i].src || "").indexOf("/devunion-banner/main/banner.js") !== -1) {
+      if ((scripts[i].src || "").indexOf("DEVUnion-by-Adam/devunion-banner") !== -1 && (scripts[i].src || "").indexOf("banner.js") !== -1) {
         script = scripts[i];
         break;
       }
@@ -51,7 +51,7 @@
 
   var artwork = document.createElement("img");
   artwork.className = "artwork";
-  artwork.src = "https://raw.githubusercontent.com/DEVUnion-by-Adam/devunion-banner/main/assets/devunion-banner.svg?v=" + Date.now();
+  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=" + Date.now();
   artwork.alt = "DEVUnion-Logo und der Hinweis: Diese Website wurde entwickelt von DEVUnion.";
   artwork.width = 1200;
   artwork.height = 360;
