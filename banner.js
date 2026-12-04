@@ -59,7 +59,7 @@
   artworkWrap.className = "artwork-wrap";
   var logo = document.createElement("img");
   logo.className = "official-logo";
-  logo.src = "https://avatars.githubusercontent.com/u/363984081?s=400&u=12bf92e984888ed9d99cde35ecffb8cf4231d6d4&v=4";
+  logo.src = "https://avatars.githubusercontent.com/u/363984081?v=4";
   logo.alt = "Offizielles DEVUnion-Logo";
   logo.width = 208;
   logo.height = 208;
