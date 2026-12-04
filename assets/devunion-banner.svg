@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+<title id="title">Diese Website wurde entwickelt von DEVUnion</title>
+<desc id="desc">DEVUnion-Website-Banner mit dem offiziellen orange-weißen DEVUnion-Logo und sichtbarer Entwicklerkennzeichnung.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#e8f0ff"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#9bb6df" stroke-opacity=".18"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#315b9d" flood-opacity=".13"/></filter>
+</defs>
+<rect width="1200" height="360" rx="26" fill="url(#background)"/>
+<rect width="1200" height="360" rx="26" fill="url(#grid)"/>
+<circle cx="1060" cy="65" r="180" fill="#c7d9ff" opacity=".22"/>
+<g fill="none" stroke="#7296d2" stroke-width="2" opacity=".38">
+  <path d="M880 30L1010 100 1140 45M880 30L930 260 1080 315 1140 45M930 260L1140 45"/>
+  <circle cx="880" cy="30" r="6" fill="#2563eb"/><circle cx="1010" cy="100" r="7" fill="#7c3aed"/><circle cx="1140" cy="45" r="5" fill="#2563eb"/><circle cx="930" cy="260" r="6" fill="#7c3aed"/><circle cx="1080" cy="315" r="5" fill="#2563eb"/>
+</g>
+<g filter="url(#shadow)">
+  <rect x="64" y="58" width="244" height="244" rx="28" fill="#fff" stroke="#dbe6f7" stroke-width="2"/>
+  <image href="https://avatars.githubusercontent.com/u/363984081?v=4" x="80" y="74" width="212" height="212" preserveAspectRatio="xMidYMid meet"/>
+</g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="360" y="116" font-size="17" font-weight="750" letter-spacing="4.2" fill="#315b9d">DEVUNION SERVICES</text>
+  <text x="356" y="194" font-size="49" font-weight="800" letter-spacing="-2.2" fill="#142b50">Diese Website wurde</text>
+  <text x="356" y="252" font-size="49" font-weight="800" letter-spacing="-2.2" fill="#142b50">entwickelt von <tspan fill="#315fe8">DEVUnion.</tspan></text>
+  <text x="360" y="292" font-size="17" font-weight="550" fill="#64748b">United by code. Built together.</text>
+  <rect x="360" y="318" width="132" height="5" rx="2.5" fill="url(#accent)"/>
+</g>
+</svg>
