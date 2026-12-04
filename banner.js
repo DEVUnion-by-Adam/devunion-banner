@@ -51,7 +51,7 @@
 
   var artwork = document.createElement("img");
   artwork.className = "artwork";
-  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=" + Date.now();
+  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=9";
   artwork.alt = "DEVUnion-Logo und der Hinweis: Diese Website wurde entwickelt von DEVUnion.";
   artwork.width = 1200;
   artwork.height = 360;
@@ -60,7 +60,7 @@
   artwork.onerror = function () {
     var fallback = document.createElement("div");
     fallback.className = "fallback";
-    fallback.innerHTML = '<img src="https://avatars.githubusercontent.com/u/363984081?v=4" alt="DEVUnion Logo"><div><strong>Diese Website wurde entwickelt von DEVUnion.</strong><span>United by code. Built together.</span></div>';
+    fallback.innerHTML = '<img src="https://avatars.githubusercontent.com/u/363984081?s=400&amp;u=12bf92e984888ed9d99cde35ecffb8cf4231d6d4&amp;v=4" alt="DEVUnion Logo"><div><strong>Diese Website wurde entwickelt von DEVUnion.</strong><span>United by code. Built together.</span></div>';
     link.replaceChildren(fallback);
   };
 
