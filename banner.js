@@ -33,7 +33,7 @@
     ".credit:focus-visible{outline:3px solid #315fe8;outline-offset:4px}",
     ".artwork-wrap{position:relative;display:block;width:100%;line-height:0}",
     ".artwork{display:block;width:100%;height:auto;aspect-ratio:10/3;object-fit:contain}",
-    ".official-logo{position:absolute;left:5.333333%;top:16.111111%;width:20.333333%;height:67.777778%;object-fit:contain;display:block;border:0;border-radius:0;background:#050505;}",
+    ".official-logo{position:absolute;z-index:4;left:5.333333%;top:16.111111%;width:20.333333%;height:67.777778%;object-fit:contain;display:block;border:0;border-radius:0;background:transparent;}",
     ".fallback{display:flex;align-items:center;gap:18px;min-height:112px;padding:22px 28px;box-sizing:border-box;background:linear-gradient(120deg,#f8fbff,#e8f0ff);color:#142b50;line-height:1.35}",
     ".fallback img{width:58px;height:58px;object-fit:contain;border-radius:0;background:#050505}",
     ".fallback strong{display:block;font-size:clamp(17px,2.4vw,27px);font-weight:800;letter-spacing:-.04em}",
@@ -53,13 +53,18 @@
 
   var artwork = document.createElement("img");
   artwork.className = "artwork";
-  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=11";
+  artwork.src = "https://cdn.jsdelivr.net/gh/DEVUnion-by-Adam/devunion-banner@main/assets/devunion-banner.svg?v=12";
   artwork.alt = "Diese Website wurde entwickelt von DEVUnion.";
   var artworkWrap = document.createElement("span");
   artworkWrap.className = "artwork-wrap";
   var logo = document.createElement("img");
   logo.className = "official-logo";
   logo.src = "https://avatars.githubusercontent.com/u/363984081?s=400&u=12bf92e984888ed9d99cde35ecffb8cf4231d6d4&v=4";
+  logo.onerror = function () {
+    if (this.dataset.fallbackTried) return;
+    this.dataset.fallbackTried = "true";
+    this.src = "https://github.com/DEVUnion-by-Adam.png?size=400";
+  };
   logo.alt = "Offizielles DEVUnion-Logo";
   logo.width = 244;
   logo.height = 244;
